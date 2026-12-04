@@ -170,3 +170,78 @@
   .wp-right{order:6;padding-top:52px}
   .wp-cta{order:7}
 }
+
+/* ---------- AI calling scene: complete lead card visibility fix ---------- */
+.wp-screen {
+  height: 480px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wp-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.wp-sc-call {
+  padding: 28px 12px 10px;
+  gap: 7px;
+}
+
+.wp-sc-call .wp-tag {
+  font-size: 10.5px;
+  padding: 4px 9px;
+}
+
+.wp-sc-call .wp-call {
+  padding: 8px 10px;
+  gap: 9px;
+}
+
+.wp-sc-call .wp-av {
+  width: 34px;
+  height: 34px;
+}
+
+.wp-sc-call .wp-ci b {
+  font-size: 13px;
+}
+
+.wp-sc-call .wp-ci small {
+  font-size: 10.5px;
+}
+
+.wp-sc-call .wp-b {
+  padding: 7px 10px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.wp-sc-call .wp-ok {
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+/* Compact customer lead card */
+.wp-sc-call > div:last-child {
+  margin-top: 3px !important;
+  padding: 8px 10px !important;
+  font-size: 10.5px !important;
+}
+
+.wp-sc-call > div:last-child > div {
+  margin-bottom: 5px !important;
+}
+
+.wp-sc-call > div:last-child > div:last-child {
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .wp-sc-call {
+    padding-top: 26px;
+  }
+}
+
