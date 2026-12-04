@@ -1,16 +1,17 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar/Navbar.jsx'
 import Footer from './components/Footer/Footer.jsx'
 import Effects from './components/Effects/Effects.jsx'
 import Intro from './components/common/Intro.jsx'
-import WelcomePopup from './components/common/WelcomePopup.jsx'
-import ChatBot from './components/ChatBot/ChatBot.jsx'
 import Home from './pages/Home/Home.jsx'
-import Features from './pages/Features/Features.jsx'
-import HowItWorks from './pages/HowItWorks/HowItWorks.jsx'
-import Showrooms from './pages/Showrooms/Showrooms.jsx'
-import Contact from './pages/Contact/Contact.jsx'
+
+const Features = lazy(() => import('./pages/Features/Features.jsx'))
+const HowItWorks = lazy(() => import('./pages/HowItWorks/HowItWorks.jsx'))
+const Showrooms = lazy(() => import('./pages/Showrooms/Showrooms.jsx'))
+const Contact = lazy(() => import('./pages/Contact/Contact.jsx'))
+const WelcomePopup = lazy(() => import('./components/common/WelcomePopup.jsx'))
+const ChatBot = lazy(() => import('./components/ChatBot/ChatBot.jsx'))
 
 function ScrollTop() {
   const { pathname } = useLocation()
@@ -28,22 +29,24 @@ export default function App() {
   return (
     <>
       <Intro onReveal={() => setReady(true)} />
+      <ScrollTop />
+      <Effects />
+      <Navbar />
+      <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/features" element={<Features />} />
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/showrooms" element={<Showrooms />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </Suspense>
+      <Footer />
       {ready && (
-        <>
-          <ScrollTop />
-          <Effects />
-          <Navbar />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/features" element={<Features />} />
-            <Route path="/how-it-works" element={<HowItWorks />} />
-            <Route path="/showrooms" element={<Showrooms />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-          <Footer />
+        <Suspense fallback={null}>
           <WelcomePopup />
           <ChatBot />
-        </>
+        </Suspense>
       )}
     </>
   )

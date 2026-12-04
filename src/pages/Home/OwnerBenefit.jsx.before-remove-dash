@@ -1,0 +1,174 @@
+﻿import { useState } from 'react'
+import './OwnerBenefit.css'
+
+const R = '\u20B9'
+
+const BENEFITS = [
+  [
+    'Quotes ready in minutes',
+    'Staff work out boxes, extra for cutting, adhesive, grout and GST by hand on every enquiry.',
+    'Enter room sizes and tiles. The full price is ready, and a PDF quote goes to the customer on WhatsApp.'
+  ],
+  [
+    'More quotes turn into orders',
+    'Customers go quiet after a quote and nobody remembers to chase them.',
+    'Follow-up reminders appear on the days you set, with the WhatsApp message already typed.'
+  ],
+  [
+    'No customer lost to a missed call',
+    'A call that rings out is a customer who calls the next showroom.',
+    'The call rings your team. If nobody picks up, a call-back task is created.'
+  ],
+  [
+    'Stock you can trust',
+    'Tiles get promised that are not in the godown, while old stock sits unsold.',
+    'Stock reduces automatically when an order is won, and old stock is suggested when it fits.'
+  ]
+]
+
+const TILES = [
+  { id: 'sales', label: 'Sales', value: R + '4,82,500', note: 'This month, in rupees' },
+  { id: 'quotes', label: 'Quotes waiting', value: '12', note: 'Sent, no reply yet' },
+  { id: 'orders', label: 'Orders won', value: '7', note: '37% conversion' },
+  { id: 'calls', label: 'Missed calls', value: '3', note: '2 call-backs due' }
+]
+
+const WEEK = [['Mon', 46], ['Tue', 62], ['Wed', 38], ['Thu', 74], ['Fri', 58], ['Sat', 96]]
+
+const PANELS = {
+  quotes: {
+    title: 'Waiting for a reply',
+    hint: 'Showing 4 of 12',
+    more: '+ 8 more quotes waiting',
+    rows: [
+      ['Rahul Sharma', 'Sent 2 days ago', R + '39,648', 'Read', 'ok'],
+      ['Priya Nair', 'Sent yesterday', R + '72,300', 'Opened', 'ok'],
+      ['Amit Verma', 'Sent 4 days ago', R + '18,950', 'Not opened', 'warn'],
+      ['Vikram Singh', 'Sent 3 days ago', R + '1,24,000', 'Follow up today', 'hot']
+    ]
+  },
+  orders: {
+    title: 'Orders won this month',
+    hint: '37% of quotes became orders',
+    more: '+ 4 more orders',
+    rows: [
+      ['Sunita Patel', 'Won today', R + '56,200', 'Stock updated', 'ok'],
+      ['Kiran Mehta', 'Won yesterday', R + '31,750', 'Stock updated', 'ok'],
+      ['Rohit Das', 'Won 2 days ago', R + '89,400', 'Stock updated', 'ok']
+    ]
+  },
+  calls: {
+    title: 'Missed calls today',
+    hint: '2 call-backs due',
+    more: '',
+    rows: [
+      ['Manoj Rao', '10:42 AM', '', 'Call back', 'hot'],
+      ['+91 98765 43210', '11:15 AM', '', 'Call back', 'hot'],
+      ['Neha Gupta', '01:30 PM', '', 'Called back', 'ok']
+    ]
+  }
+}
+
+function SalesPanel() {
+  return (
+    <>
+      <div className="obp-head">
+        <b>Sales this week</b>
+        <span>Best day: Saturday</span>
+      </div>
+      <div className="obp-bars">
+        {WEEK.map(([day, h]) => (
+          <div className="obp-bar" key={day}>
+            <i style={{ height: h + 'px' }} />
+            <span>{day}</span>
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+
+function ListPanel({ data }) {
+  return (
+    <>
+      <div className="obp-head">
+        <b>{data.title}</b>
+        <span>{data.hint}</span>
+      </div>
+      <ul className="obp-list">
+        {data.rows.map(([name, detail, amount, chip, kind]) => (
+          <li key={name}>
+            <div className="obp-who">
+              <b>{name}</b>
+              <small>{detail}</small>
+            </div>
+            <div className="obp-side">
+              {amount && <span className="obp-amt">{amount}</span>}
+              <em className={`obp-chip ${kind}`}>{chip}</em>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {data.more && <div className="obp-more">{data.more}</div>}
+    </>
+  )
+}
+
+export default function OwnerBenefit() {
+  const [open, setOpen] = useState('sales')
+
+  return (
+    <section className="ob">
+      <div className="ob-in">
+        <h2>What you get as the owner</h2>
+        <p className="ob-sub">
+          Four things Tile Quote does for your showroom, in plain words.
+        </p>
+
+        <div className="ob-grid">
+          {BENEFITS.map(([title, today, now]) => (
+            <div className="ob-card" key={title}>
+              <h3>{title}</h3>
+              <p className="ob-row">
+                <b className="ob-tag before">Today</b>
+                {today}
+              </p>
+              <p className="ob-row">
+                <b className="ob-tag after">With Tile Quote</b>
+                {now}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="ob-dash">
+          <h3>On your dashboard you see</h3>
+
+          <div className="ob-tiles">
+            {TILES.map(t => (
+              <button
+                type="button"
+                key={t.id}
+                className={`ob-tile ${open === t.id ? 'on' : ''}`}
+                aria-pressed={open === t.id}
+                aria-controls="ob-panel"
+                onClick={() => setOpen(t.id)}
+              >
+                <small>{t.label}</small>
+                <b>{t.value}</b>
+                <em>{t.note}</em>
+              </button>
+            ))}
+          </div>
+
+          <div className="ob-panel" id="ob-panel" key={open} aria-live="polite">
+            {open === 'sales' ? <SalesPanel /> : <ListPanel data={PANELS[open]} />}
+          </div>
+
+          <p>Your customer only gets a PDF on WhatsApp. No app, no sign-up.</p>
+          <p className="ob-note">Sample numbers shown for illustration.</p>
+        </div>
+      </div>
+    </section>
+  )
+}

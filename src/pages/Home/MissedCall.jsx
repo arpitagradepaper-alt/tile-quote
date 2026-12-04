@@ -65,9 +65,9 @@ const PERF = [
 ]
 
 const GREETINGS = [
-  ['Hindi', 'Namaste! Sharma Tiles mein aapka swagat hai. Hamari team se baat karne ke liye 1 dabayein.'],
-  ['English', 'Welcome to Sharma Tiles. Press 1 to speak to our team.'],
-  ['Gujarati', 'Namaste! Sharma Tiles ma aapnu swagat chhe. Amari team sathe vaat karva 1 dabavo.']
+  ['Hindi', 'Namaste! Sharma Tiles mein aapka swagat hai. Hamari team se baat karne ke liye 1 dabayein.', '\u0928\u092E\u0938\u094D\u0924\u0947! \u0936\u0930\u094D\u092E\u093E \u091F\u093E\u0907\u0932\u094D\u0938 \u092E\u0947\u0902 \u0906\u092A\u0915\u093E \u0938\u094D\u0935\u093E\u0917\u0924 \u0939\u0948\u0964 \u0939\u092E\u093E\u0930\u0940 \u091F\u0940\u092E \u0938\u0947 \u092C\u093E\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u090F\u0915 \u0926\u092C\u093E\u090F\u0901\u0964', 'hi-IN'],
+  ['English', 'Welcome to Sharma Tiles. Press 1 to speak to our team.', 'Welcome to Sharma Tiles. Press 1 to speak to our team.', 'en-IN'],
+  ['Gujarati', 'Namaste! Sharma Tiles ma aapnu swagat chhe. Amari team sathe vaat karva 1 dabavo.', '\u0AA8\u0AAE\u0AB8\u0ACD\u0AA4\u0AC7! \u0AB6\u0AB0\u0ACD\u0AAE\u0ABE \u0A9F\u0ABE\u0A87\u0AB2\u0ACD\u0AB8\u0AAE\u0ABE\u0A82 \u0A86\u0AAA\u0AA8\u0AC1\u0A82 \u0AB8\u0ACD\u0AB5\u0ABE\u0A97\u0AA4 \u0A9B\u0AC7. \u0A85\u0AAE\u0ABE\u0AB0\u0AC0 \u0A9F\u0AC0\u0AAE \u0AB8\u0ABE\u0AA5\u0AC7 \u0AB5\u0ABE\u0AA4 \u0A95\u0AB0\u0AB5\u0ABE \u0AAE\u0ABE\u0A9F\u0AC7 \u0A8F\u0A95 \u0AA6\u0AAC\u0ABE\u0AB5\u0ACB.', 'gu-IN']
 ]
 
 const BENEFITS = [
@@ -145,6 +145,19 @@ function memberState(i, step, sc, mode, ring) {
   return 'missed'
 }
 
+function SpeakerIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 10v4h4l5 4V6L8 10H4z" />
+      <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+    </svg>
+  )
+}
+
+function stopGreeting() {
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
+}
+
 export default function MissedCall() {
   const [mode, setMode] = useState('seq')
   const [sc, setSc] = useState('answered')
@@ -154,6 +167,42 @@ export default function MissedCall() {
   const [left, setLeft] = useState(900)
   const [greet, setGreet] = useState('text')
   const [lang, setLang] = useState(0)
+  const [speaking, setSpeaking] = useState(false)
+  const [voiceNote, setVoiceNote] = useState('')
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.getVoices()
+    return () => stopGreeting()
+  }, [])
+
+  const playGreeting = i => {
+    const [name, , spoken, code] = GREETINGS[i]
+    stopGreeting()
+    setSpeaking(false)
+    setVoiceNote('')
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      setVoiceNote('This browser cannot play sound. Please try Chrome or Edge.')
+      return
+    }
+    const synth = window.speechSynthesis
+    const voices = synth.getVoices()
+    const base = code.split('-')[0]
+    const voice =
+      voices.find(v => v.lang.replace('_', '-').toLowerCase() === code.toLowerCase()) ||
+      voices.find(v => v.lang.toLowerCase().startsWith(base))
+    if (voices.length && !voice) {
+      setVoiceNote('No ' + name + ' voice is installed on this device. Try Chrome on Android or Edge on Windows.')
+      return
+    }
+    const u = new SpeechSynthesisUtterance(spoken)
+    u.lang = code
+    if (voice) u.voice = voice
+    u.rate = 0.92
+    u.onstart = () => setSpeaking(true)
+    u.onend = () => setSpeaking(false)
+    u.onerror = () => setSpeaking(false)
+    setTimeout(() => synth.speak(u), 60)
+  }
 
   const path = SCENARIOS.find(s => s.id === sc).path
   const safePos = Math.min(pos, path.length - 1)
@@ -544,7 +593,7 @@ export default function MissedCall() {
                   key={id}
                   type="button"
                   className={greet === id ? 'on' : ''}
-                  onClick={() => setGreet(id)}
+                  onClick={() => { setGreet(id); stopGreeting(); setSpeaking(false); setVoiceNote('') }}
                 >
                   {label}
                 </button>
@@ -557,7 +606,7 @@ export default function MissedCall() {
                   key={l}
                   type="button"
                   className={lang === i ? 'on' : ''}
-                  onClick={() => setLang(i)}
+                  onClick={() => { setLang(i); if (greet === 'text') playGreeting(i) }}
                 >
                   {l}
                 </button>
@@ -567,7 +616,13 @@ export default function MissedCall() {
 
             <div className="mc-bubble">
               {greet === 'text' ? (
-                <p>&ldquo;{GREETINGS[lang][1]}&rdquo;</p>
+                <>
+                  <p>&ldquo;{GREETINGS[lang][1]}&rdquo;</p>
+                  <button type="button" className={'mc-say' + (speaking ? ' on' : '')} onClick={() => playGreeting(lang)}>
+                    <SpeakerIcon /> {speaking ? 'Playing...' : 'Play greeting'}
+                  </button>
+                  {voiceNote && <small className="mc-say-note">{voiceNote}</small>}
+                </>
               ) : (
                 <div className="mc-rec">
                   <Wave on />

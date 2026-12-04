@@ -1,4 +1,4 @@
-import './OwnerBenefit.css'
+﻿import './OwnerBenefit.css'
 
 const BENEFITS = [
   [
@@ -21,13 +21,6 @@ const BENEFITS = [
     'Tiles get promised that are not in the godown, while old stock sits unsold.',
     'Stock reduces automatically when an order is won, and old stock is suggested when it fits.'
   ]
-]
-
-const DASHBOARD = [
-  'Sales in rupees',
-  'Quotes sent and waiting for reply',
-  'Orders won and conversion',
-  'Missed calls and call-backs'
 ]
 
 export default function OwnerBenefit() {
@@ -53,18 +46,6 @@ export default function OwnerBenefit() {
               </p>
             </div>
           ))}
-        </div>
-
-        <div className="ob-dash">
-          <h3>On your dashboard you see</h3>
-          <ul>
-            {DASHBOARD.map(d => (
-              <li key={d}>
-                <span aria-hidden="true">&#10003;</span> {d}
-              </li>
-            ))}
-          </ul>
-          <p>Your customer only gets a PDF on WhatsApp. No app, no sign-up.</p>
         </div>
       </div>
     </section>

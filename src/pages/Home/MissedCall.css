@@ -168,3 +168,13 @@
   .mc-console{padding:16px}
   .mc-mem-st{font-size:11px}
 }
+/* ===== greeting sound button ===== */
+.mc-bubble{align-content:center}
+.mc-say{justify-self:start;display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 16px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:600 12.5px 'DM Sans',sans-serif;cursor:pointer;transition:background .25s}
+.mc-say:hover{background:rgba(255,255,255,.24)}
+.mc-say svg{width:16px;height:16px}
+.mc-say.on{background:var(--teal)}
+.mc-say.on svg{animation:mcsay .9s ease-in-out infinite}
+@keyframes mcsay{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.mc-say-note{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--y)}
+@media (prefers-reduced-motion:reduce){.mc-say.on svg{animation:none}}

@@ -12,9 +12,9 @@ const DELAY = 700
 const DUR = 5400
 
 const FEATURES = [
-  ['\u{1F4DE}', 'No missed calls', 'AI answers when staff are busy, at lunch or after closing, then passes the customer to the assigned salesman.'],
-  ['\u{1F4C4}', 'Faster quotations', 'Professional PDF quotes with customer name, products and discounts, shared on WhatsApp in one tap.'],
-  ['\u{1F4CA}', 'Owner control', 'The owner sees every lead, quote and salesman from one admin login, on mobile or desktop.']
+  ['\u{1F4DE}', 'No missed calls'],
+  ['\u{1F4C4}', 'Faster quotations'],
+  ['\u{1F4CA}', 'Owner control']
 ]
 
 function seen() {
@@ -189,11 +189,10 @@ export default function WelcomePopup() {
             <button type="button" className="wp-x" aria-label="Close" onClick={close}>&#10005;</button>
             <div className="wp-box">
               <span className="wp-handle" />
-              <span className="wp-deco d1" /><span className="wp-deco d2" /><span className="wp-deco d3" />
               <div className="wp-grid">
                 <div className="wp-left">
                   <div className="wp-brand">
-                    <Logo size={34} top="#ffffff" />
+                    <Logo size={34} />
                     <span className="logo"><b>Tile</b><span>Quote</span></span>
                   </div>
                   <motion.div className="wp-live" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
@@ -203,11 +202,11 @@ export default function WelcomePopup() {
                     TileQuote answers <span className="gt">every customer call</span>, 24/7 with AI
                   </motion.h2>
                   <motion.p className="wp-lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.6 }}>
-                    It sends the lead to your salesman on <b>WhatsApp</b> and makes a professional quotation in <b>30 seconds</b>.
+                    Leads go to your salesman on <b>WhatsApp</b>. Quotation ready in <b>30 seconds</b>.
                   </motion.p>
 
                   <div className="wp-fts">
-                    {FEATURES.map(([ic, t, d], k) => (
+                    {FEATURES.map(([ic, t], k) => (
                       <motion.button
                         key={t} type="button"
                         className={'wp-ft' + (k === i ? ' on' : '')}
@@ -215,15 +214,13 @@ export default function WelcomePopup() {
                         onClick={() => { setI(k); setPlay(true) }}
                       >
                         <i>{ic}</i>
-                        <span><b>{t}</b><small>{d}</small></span>
+                        <span><b>{t}</b></span>
                         {k === i && play && (
                           <motion.span key={'p' + i} className="wp-prog" initial={{ width: 0 }} animate={{ width: '100%' }} transition={{ duration: DUR / 1000, ease: 'linear' }} />
                         )}
                       </motion.button>
                     ))}
                   </div>
-
-                  <p className="wp-cap" key={'c' + i}>{FEATURES[i][2]}</p>
 
                   <motion.div className="wp-cta" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }}>
                     <Link to="/contact" className="btn" onClick={close}>Book a free demo</Link>

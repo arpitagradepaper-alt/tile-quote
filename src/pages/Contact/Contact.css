@@ -69,3 +69,15 @@
 .ct-w small{color:var(--muted);font-size:13px;line-height:1.5}
 .ct-ok-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn.ct-alt{background:#fff;color:var(--deep);border:1.5px solid var(--line);box-shadow:none}
+
+/* ===== "In your demo, you will see" box (self-contained, no dependency on Features.css) ===== */
+.ct-see{background:var(--ink);color:#fff;border-radius:22px;padding:30px;box-shadow:0 24px 60px rgba(10,43,44,.3)}
+.ct-see h3{font-size:19px;margin-bottom:18px;color:#fff}
+.ct-see ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ct-see li{display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5;color:#d3e4e1}
+.ct-see li i{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--teal)}
+
+@media(max-width:600px){
+  .ct-see{padding:24px 20px;border-radius:20px}
+  .ct-see li{font-size:14.5px}
+}

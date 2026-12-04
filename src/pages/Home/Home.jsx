@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, animate, useMotionValue, useTransform } from 'framer-motion'
 import Words from '../../components/common/Words.jsx'
@@ -7,10 +7,11 @@ import Tilt from '../../components/common/Tilt.jsx'
 import Counter from '../../components/common/Counter.jsx'
 import Cta from '../../components/common/Cta.jsx'
 import DemoModal from '../../components/common/DemoModal.jsx'
-import PhoneStory from './PhoneStory.jsx'
-import ProblemGame from './ProblemGame.jsx'
-import MissedCall from './MissedCall.jsx'
-import RoiCalc from './RoiCalc.jsx'
+const PhoneStory = lazy(() => import('./PhoneStory.jsx'))
+const ProblemGame = lazy(() => import('./ProblemGame.jsx'))
+const MissedCall = lazy(() => import('./MissedCall.jsx'))
+const RoiCalc = lazy(() => import('./RoiCalc.jsx'))
+const CustomerQuote = lazy(() => import('./CustomerQuote.jsx'))
 import OwnerBenefit from './OwnerBenefit.jsx'
 import './Home.css'
 
@@ -532,16 +533,16 @@ export default function Home() {
 
       <Stats />
 
-      <ProblemGame />
+      <Suspense fallback={<div style={{ minHeight: 400 }} />}><ProblemGame /></Suspense>
 
-      <PhoneStory />
+      <Suspense fallback={<div style={{ minHeight: 400 }} />}><CustomerQuote /></Suspense>
 
       {/* Missed Call section replaces Room Visualizer */}
-      <MissedCall />
+      <Suspense fallback={<div style={{ minHeight: 400 }} />}><MissedCall /></Suspense>
 
       <Calc />
 
-      <RoiCalc />
+      <Suspense fallback={<div style={{ minHeight: 400 }} />}><RoiCalc /></Suspense>
       <Explore />
 
       <Cta />

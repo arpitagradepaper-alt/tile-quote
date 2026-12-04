@@ -1,0 +1,103 @@
+﻿import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
+import Logo from './Logo.jsx'
+import './WelcomePopup.css'
+
+// true  = popup shows once per browser tab/session
+// false = popup shows on every page load / refresh
+const ONCE_PER_SESSION = true
+const KEY = 'tq-welcome'
+const DELAY = 700
+
+const POINTS = [
+  'Answers every customer call',
+  'Quotation ready in 30 seconds',
+  'Leads sent to your salesman on WhatsApp'
+]
+
+function seen() {
+  try { return sessionStorage.getItem(KEY) === '1' } catch (e) { return false }
+}
+function mark() {
+  try { sessionStorage.setItem(KEY, '1') } catch (e) {}
+}
+
+export default function WelcomePopup() {
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+
+  useEffect(() => {
+    if (ONCE_PER_SESSION && seen()) return
+    const t = setTimeout(() => { setOpen(true); mark() }, DELAY)
+    return () => clearTimeout(t)
+  }, [])
+
+  useEffect(() => {
+    if (!open) return
+    const k = e => { if (e.key === 'Escape') close() }
+    window.addEventListener('keydown', k)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', k)
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="wp-back"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={close}
+        >
+          <motion.div
+            className="wp-card"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Meet the TileQuote AI Agent"
+            initial={{ opacity: 0, y: 30, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 20, scale: 0.97 }}
+            transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+            onClick={e => e.stopPropagation()}
+          >
+            <button type="button" className="wp-x" aria-label="Close" onClick={close}>&#10005;</button>
+
+            <div className="wp-brand">
+              <Logo size={30} />
+              <span className="logo"><b>Tile</b><span>Quote</span></span>
+            </div>
+
+            <span className="wp-live"><i /> AI Agent &middot; Live 24/7</span>
+
+            <h2>
+              TileQuote answers <span className="gt">every customer call</span>, 24/7 with AI
+            </h2>
+
+            <ul className="wp-list">
+              {POINTS.map((p, k) => (
+                <motion.li
+                  key={p}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.25 + k * 0.1 }}
+                >
+                  <span aria-hidden="true">&#10003;</span>{p}
+                </motion.li>
+              ))}
+            </ul>
+
+            <div className="wp-cta">
+              <Link to="/contact" className="btn" onClick={close}>Book a free demo</Link>
+              <button type="button" className="wp-later" onClick={close}>Maybe later</button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}

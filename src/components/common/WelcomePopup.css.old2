@@ -1,0 +1,28 @@
+﻿.wp-back{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:rgba(10,43,44,.38);backdrop-filter:blur(8px)}
+.wp-card{position:relative;width:min(440px,100%);max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;padding:36px 34px 30px;border-radius:28px;text-align:center;color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 30px 80px rgba(15,61,62,.25)}
+.wp-card::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--y),var(--o))}
+.wp-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;font-size:14px;color:var(--muted);background:#eef5f3;transition:background .2s,color .2s}
+.wp-x:hover{background:var(--o);color:#fff}
+
+.wp-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.wp-brand .logo{font-size:20px}
+.wp-brand .logo span{color:var(--o)}
+
+.wp-live{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:700;color:#1d7a6e;background:#e6f6f2;border:1px solid #bfe6dd}
+.wp-live i{width:8px;height:8px;border-radius:50%;background:#2fbf84;box-shadow:0 0 0 0 rgba(47,191,132,.6);animation:wppulse 1.8s infinite}
+@keyframes wppulse{70%{box-shadow:0 0 0 8px rgba(47,191,132,0)}100%{box-shadow:0 0 0 0 rgba(47,191,132,0)}}
+
+.wp-card h2{font-size:clamp(23px,5.4vw,29px);line-height:1.2;letter-spacing:-.015em;margin:16px 0 18px}
+
+.wp-list{list-style:none;padding:0;margin:0 auto 24px;display:grid;gap:10px;width:fit-content;max-width:100%;text-align:left}
+.wp-list li{display:flex;align-items:center;gap:11px;font-size:14.5px;color:var(--muted)}
+.wp-list li span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(120deg,var(--teal),var(--o))}
+
+.wp-cta{display:flex;flex-direction:column;align-items:center;gap:10px}
+.wp-cta .btn{width:100%;padding:14px 26px}
+.wp-later{border:0;background:none;cursor:pointer;font:inherit;font-size:14px;font-weight:600;color:var(--muted);padding:8px 14px}
+.wp-later:hover{color:var(--ink)}
+
+@media(max-width:480px){
+  .wp-card{padding:32px 22px 24px;border-radius:24px}
+}
