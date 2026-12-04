@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useInView, animate } from 'framer-motion'
 import Reveal from '../../components/common/Reveal.jsx'
+import Icon from '../../components/common/Icon.jsx'
 import './ShowroomExtras.css'
 
 /* runs 0..n-1 in a loop, only while the section is on screen */
@@ -27,11 +28,11 @@ function Num({ to, prefix = '', suffix = '', dur = 1.1 }) {
 
 /* ---------- 1. QUOTE JOURNEY ---------- */
 const STEPS = [
-  ['\u{1F4DD}', 'Make the quote', 'Draft'],
-  ['\u{1F4AC}', 'Share on WhatsApp', 'Sent'],
-  ['\u{1F514}', 'Follow up', 'Sent'],
-  ['\u260E\uFE0F', 'Close the sale', 'Replied'],
-  ['\u2705', 'Mark won', 'Won']
+  [<Icon name="quote" />, 'Make the quote', 'Draft'],
+  [<Icon name="chat" />, 'Share on WhatsApp', 'Sent'],
+  [<Icon name="bell" />, 'Follow up', 'Sent'],
+  [<Icon name="phone" />, 'Close the sale', 'Replied'],
+  [<Icon name="done" />, 'Mark won', 'Won']
 ]
 
 function Stage({ i }) {
@@ -71,7 +72,7 @@ function Stage({ i }) {
     <div className="ex-chat">
       <motion.div className="ex-bub them" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}>Looks good! Can you deliver this week?</motion.div>
       <motion.div className="ex-callrow" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
-        <span className="ex-ring"><i /><i /><b>&#9742;</b></span>
+        <span className="ex-ring"><i /><i /><b><Icon name="phone" /></b></span>
         <div><b>Customer replied</b><small>Tap to call and confirm the order</small></div>
       </motion.div>
     </div>
@@ -159,7 +160,7 @@ export function Calls() {
               <div className="ex-notch" />
               <AnimatePresence mode="wait">
                 <motion.div key={i} className={'ex-call ' + CALL[i][2]} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.35 }}>
-                  <span className="ex-ring big"><i /><i /><b>{i === 3 ? '\u23F0' : '\u260E\uFE0F'}</b></span>
+                  <span className="ex-ring big"><i /><i /><b>{i === 3 ? <Icon name="alarm" /> : <Icon name="phone" />}</b></span>
                   <h3>{CALL[i][0]}</h3>
                   <p>{CALL[i][1]}</p>
                   {i === 3 && <div className="ex-timer"><b>{mm}:{ss}</b><small>call-back due</small></div>}
@@ -209,7 +210,7 @@ export function StockUpload() {
           <div className="ex-card">
             <div className="ex-head"><b>Upload preview</b><span>boxes &middot; sq ft &middot; sq m</span></div>
             <motion.div className="ex-file" animate={{ y: i === 0 ? [-30, 0] : 0, opacity: i === 0 ? [0, 1] : 1 }} transition={{ duration: 0.5 }}>
-              <span>&#128196;</span><div><b>tally-stock.xlsx</b><small>128 rows checked line by line</small></div>
+              <span><Icon name="doc" /></span><div><b>tally-stock.xlsx</b><small>128 rows checked line by line</small></div>
             </motion.div>
             <div className="ex-rows">
               {ROWS.map(([n, c, tag, cls], k) => (

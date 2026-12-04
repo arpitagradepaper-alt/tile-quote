@@ -5,6 +5,7 @@ import Words from '../../components/common/Words.jsx'
 import Reveal from '../../components/common/Reveal.jsx'
 import Tilt from '../../components/common/Tilt.jsx'
 import Cta from '../../components/common/Cta.jsx'
+import Icon from '../../components/common/Icon.jsx'
 import './Contact.css'
 
 
@@ -17,9 +18,9 @@ const SEE = [
 ]
 
 const WHY = [
-  ['\u{1F3AF}', 'Built for tile showrooms', 'Rooms, tiles, adhesive and GST handled in one quote.'],
-  ['\u26A1', 'Quotes in minutes', 'Create a PDF quotation and share it on WhatsApp.'],
-  ['\u{1F512}', 'Your data stays private', 'Each showroom sees only its own quotes and customers.']
+  [<Icon name="target" />, 'Built for tile showrooms', 'Rooms, tiles, adhesive and GST handled in one quote.'],
+  [<Icon name="zap" />, 'Quotes in minutes', 'Create a PDF quotation and share it on WhatsApp.'],
+  [<Icon name="lock" />, 'Your data stays private', 'Each showroom sees only its own quotes and customers.']
 ]
 
 const STEPS = [
@@ -210,7 +211,7 @@ function DemoForm() {
             <button type="submit" className="btn ct-submit" disabled={busy}>
               {busy ? <span className="ct-spin" /> : 'Book my demo \u2192'}
             </button>
-            <p className="ct-note">{'\u{1F512}'} Your details are used only to arrange your demo.</p>
+            <p className="ct-note">{<Icon name="lock" />} Your details are used only to arrange your demo.</p>
           </motion.form>
         )}
       </AnimatePresence>
@@ -323,7 +324,7 @@ export default function Contact() {
         <Words className="ph-y" text="your showroom" delay={0.4} />
       </PageHero>
 
-      <section className="sec ct-main">
+      <section className="sec ct-main" id="book" style={{ scrollMarginTop: 90 }}>
         <Reveal><DemoForm /></Reveal>
         <Side />
       </section>

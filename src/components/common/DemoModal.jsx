@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, animate } from 'framer-motion'
+import Icon from './Icon.jsx'
 import './DemoModal.css'
 
 const DUR = 6500
@@ -108,7 +109,7 @@ function SceneFollow() {
       <div className="dm-h"><b>My dashboard</b><em>Follow-ups due: 1</em></div>
       <motion.div className="dm-due" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
         <motion.span className="dm-bell" animate={{ rotate: [0, -20, 20, -14, 14, 0] }} transition={{ delay: 0.9, duration: 1.1, repeat: 1, repeatDelay: 0.4 }}>
-          &#128276;
+          <Icon name="bell" />
         </motion.span>
         <div><b>Follow-up due: Day 2</b><small>Sharma Residence &middot; &#8377; 48,620</small></div>
         <motion.button type="button" className="dm-remind" animate={step === 0 ? { scale: [1, 1.08, 1] } : { scale: 1 }} transition={{ repeat: step === 0 ? Infinity : 0, duration: 1 }}>
@@ -224,7 +225,7 @@ export default function DemoModal({ open, onClose }) {
             <div className="dm-top">
               <b>Tile Quote &middot; live demo</b>
               <div className="dm-ctl">
-                <button type="button" aria-label={play ? 'Pause' : 'Play'} onClick={() => setPlay(p => !p)}>{play ? '\u23F8' : '\u25B6'}</button>
+                <button type="button" aria-label={play ? 'Pause' : 'Play'} onClick={() => setPlay(p => !p)}>{play ? <Icon name="pause" /> : <Icon name="play" />}</button>
                 <button type="button" aria-label="Close" onClick={onClose}>&#10005;</button>
               </div>
             </div>

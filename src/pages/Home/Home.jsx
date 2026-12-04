@@ -13,6 +13,7 @@ const MissedCall = lazy(() => import('./MissedCall.jsx'))
 const RoiCalc = lazy(() => import('./RoiCalc.jsx'))
 const CustomerQuote = lazy(() => import('./CustomerQuote.jsx'))
 import OwnerBenefit from './OwnerBenefit.jsx'
+import Icon from '../../components/common/Icon.jsx'
 import './Home.css'
 
 const KPIS = [['Total Quotes', 245], ['Orders Won', 180], ['Follow-up Due', 32], ['Low Stock', 5]]
@@ -44,24 +45,24 @@ const STATS = [
 ]
 
 const PROBLEMS = [
-  ['📄', 'Slow, manual quotes', 'Box counts, extra for cutting, adhesive, grout and GST worked out by hand on every enquiry.'],
-  ['🔔', 'Follow-ups forgotten', 'Customers go quiet after a quote and nobody remembers to chase them.'],
-  ['📞', 'Missed calls', 'A call that rings out is a customer who calls the next showroom.'],
-  ['📦', 'Stock surprises', 'Promising tiles that are not in the godown, while old stock sits unsold.']
+  [<Icon name="doc" />, 'Slow, manual quotes', 'Box counts, extra for cutting, adhesive, grout and GST worked out by hand on every enquiry.'],
+  [<Icon name="bell" />, 'Follow-ups forgotten', 'Customers go quiet after a quote and nobody remembers to chase them.'],
+  [<Icon name="call" />, 'Missed calls', 'A call that rings out is a customer who calls the next showroom.'],
+  [<Icon name="box" />, 'Stock surprises', 'Promising tiles that are not in the godown, while old stock sits unsold.']
 ]
 
 const JOURNEY = [
-  ['📝', 'Make the quote'],
-  ['💬', 'Share on WhatsApp'],
-  ['🔔', 'Follow up'],
-  ['☎️', 'Close the sale'],
-  ['✅', 'Mark won']
+  [<Icon name="quote" />, 'Make the quote'],
+  [<Icon name="chat" />, 'Share on WhatsApp'],
+  [<Icon name="bell" />, 'Follow up'],
+  [<Icon name="phone" />, 'Close the sale'],
+  [<Icon name="done" />, 'Mark won']
 ]
 
 const EXPLORE = [
-  ['🧩', 'Features', 'Smart quotes, WhatsApp sharing, stock, calls and analytics in one place.', '/features', 'Explore features'],
-  ['⏱️', 'How It Works', 'From enquiry to won order in five clear steps.', '/how-it-works', 'See the flow'],
-  ['👥', 'For Showrooms', 'Built for owners and salespersons, with a role for each.', '/showrooms', 'See roles and reports']
+  [<Icon name="puzzle" />, 'Features', 'Smart quotes, WhatsApp sharing, stock, calls and analytics in one place.', '/features', 'Explore features'],
+  [<Icon name="timer" />, 'How It Works', 'From enquiry to won order in five clear steps.', '/how-it-works', 'See the flow'],
+  [<Icon name="users" />, 'For Showrooms', 'Built for owners and salespersons, with a role for each.', '/showrooms', 'See roles and reports']
 ]
 
 const CALC_TILES = [
@@ -126,7 +127,7 @@ function Hero({ onDemo }) {
                 className="btn ghost play"
                 onClick={onDemo}
               >
-                <span className="pulse">&#9654;</span> Watch demo
+                <span className="pulse"><Icon name="play" /></span> Watch demo
               </button>
             </div>
 

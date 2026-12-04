@@ -1,13 +1,14 @@
 import { useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useSpring, useMotionValueEvent } from 'framer-motion'
 import Counter from '../../components/common/Counter.jsx'
+import Icon from '../../components/common/Icon.jsx'
 import './PhoneStory.css'
 
 const STEPS = [
-  ['\u{1F4DD}', 'Make the quote', 'Type room sizes and pick a tile. Boxes, extra for cutting, adhesive, grout and GST are worked out for you.', ['Live total as you build', 'Cheaper old stock suggested']],
-  ['\u{1F4AC}', 'Share on WhatsApp', 'A branded PDF opens straight in the customer chat. No app, no sign-up for them.', ['Marked as sent automatically', 'Secure private link']],
-  ['\u{1F514}', 'Follow up', 'Due follow-ups show on your dashboard with a Remind button that opens WhatsApp with the message ready.', ['Up to five follow-up days', 'Customer replied? One tap']],
-  ['\u2705', 'Close and mark won', 'Call to confirm, tap won, and stock reduces once, automatically. It all counts in your reports.', ['Stock reduces only once', 'Owner sees every result']]
+  [<Icon name="quote" />, 'Make the quote', 'Type room sizes and pick a tile. Boxes, extra for cutting, adhesive, grout and GST are worked out for you.', ['Live total as you build', 'Cheaper old stock suggested']],
+  [<Icon name="chat" />, 'Share on WhatsApp', 'A branded PDF opens straight in the customer chat. No app, no sign-up for them.', ['Marked as sent automatically', 'Secure private link']],
+  [<Icon name="bell" />, 'Follow up', 'Due follow-ups show on your dashboard with a Remind button that opens WhatsApp with the message ready.', ['Up to five follow-up days', 'Customer replied? One tap']],
+  [<Icon name="done" />, 'Close and mark won', 'Call to confirm, tap won, and stock reduces once, automatically. It all counts in your reports.', ['Stock reduces only once', 'Owner sees every result']]
 ]
 
 const pop = (d) => ({ initial: { opacity: 0, y: 16, scale: 0.92 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { delay: d, type: 'spring', stiffness: 240, damping: 20 } })
@@ -51,7 +52,7 @@ function S3() {
     <div className="pss">
       <div className="pss-h"><b>My dashboard</b><em>Due: 1</em></div>
       <motion.div className="pss-due" {...pop(0.2)}>
-        <motion.span animate={{ rotate: [0, -18, 18, -12, 12, 0] }} transition={{ repeat: Infinity, duration: 1.2, repeatDelay: 1.4 }}>&#128276;</motion.span>
+        <motion.span animate={{ rotate: [0, -18, 18, -12, 12, 0] }} transition={{ repeat: Infinity, duration: 1.2, repeatDelay: 1.4 }}><Icon name="bell" /></motion.span>
         <div><b>Follow-up due: Day 2</b><small>Sharma Residence</small></div>
         <i>Remind</i>
       </motion.div>

@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { motion } from 'framer-motion'
 import * as XLSX from 'xlsx'
+import Icon from '../../components/common/Icon.jsx'
 import './StockFromTally.css'
 
 export default function StockFromTally() {
@@ -150,7 +151,7 @@ export default function StockFromTally() {
                 onChange={handleFile}
               />
 
-              <div className="tally-upload-icon">📁</div>
+              <div className="tally-upload-icon"><Icon name="folder" /></div>
 
               <strong>
                 {file ? file.name : 'Drop your stock file here'}
@@ -164,7 +165,7 @@ export default function StockFromTally() {
             </label>
 
             <div className="tally-file-info">
-              <span>📊</span>
+              <span><Icon name="chart" /></span>
               <div>
                 <strong>Excel / CSV supported</strong>
                 <small>Upload your latest Tally stock report.</small>
@@ -282,7 +283,7 @@ export default function StockFromTally() {
                   ) : (
                     <tr>
                       <td colSpan="5" className="tally-empty">
-                        <span>📋</span>
+                        <span><Icon name="clipboard" /></span>
                         <strong>No stock records yet</strong>
                         <small>
                           Upload your Tally file to see the preview.

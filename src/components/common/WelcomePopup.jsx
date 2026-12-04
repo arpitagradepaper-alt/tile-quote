@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, animate } from 'framer-motion'
 import Logo from './Logo.jsx'
+import Icon from './Icon.jsx'
 import './WelcomePopup.css'
 
 // true  = popup shows once per browser tab/session
@@ -12,9 +13,9 @@ const DELAY = 700
 const DUR = 5400
 
 const FEATURES = [
-  ['\u{1F4DE}', 'No missed calls'],
-  ['\u{1F4C4}', 'Faster quotations'],
-  ['\u{1F4CA}', 'Owner control']
+  [<Icon name="call" />, 'No missed calls'],
+  [<Icon name="doc" />, 'Faster quotations'],
+  [<Icon name="chart" />, 'Owner control']
 ]
 
 function seen() {
@@ -60,7 +61,7 @@ function SceneCall() {
   }, [])
   return (
     <div className="wp-sc">
-      <motion.div className="wp-tag" {...pop(0)}>{'\u{1F37D}\uFE0F'} Lunch time &middot; 1:20 PM &middot; staff busy</motion.div>
+      <motion.div className="wp-tag" {...pop(0)}>{<Icon name="lunch" />} Lunch time &middot; 1:20 PM &middot; staff busy</motion.div>
       <div className={'wp-call' + (ans ? ' on' : '')}>
         <div className="wp-av">R</div>
         <div className="wp-ci">
@@ -85,7 +86,7 @@ function SceneQuote() {
     <div className="wp-sc">
       <div className="wp-h">
         <b>New quotation</b>
-        <span className="wp-timer">{'\u23F1'} 00:{String(sec).padStart(2, '0')}</span>
+        <span className="wp-timer">{<Icon name="timer" />} 00:{String(sec).padStart(2, '0')}</span>
       </div>
       <motion.div className="wp-row" {...pop(0.4)}>
         <div><b>Living room &middot; 12 &times; 14 ft</b><small>Marble White</small></div><em>12 boxes</em>
@@ -134,10 +135,10 @@ function SceneOwner() {
         ))}
       </div>
       <motion.div className="wp-feed" {...pop(2.6)}>
-        <i>{'\u{1F4DE}'}</i><div><b>New lead from AI call</b><small>Assigned to Neha &middot; just now</small></div>
+        <i>{<Icon name="call" />}</i><div><b>New lead from AI call</b><small>Assigned to Neha &middot; just now</small></div>
       </motion.div>
       <motion.div className="wp-feed" {...pop(3.4)}>
-        <i>{'\u{1F4C4}'}</i><div><b>Quote sent on WhatsApp</b><small>Sharma Residence &middot; &#8377; 48,620</small></div>
+        <i>{<Icon name="doc" />}</i><div><b>Quote sent on WhatsApp</b><small>Sharma Residence &middot; &#8377; 48,620</small></div>
       </motion.div>
     </div>
   )

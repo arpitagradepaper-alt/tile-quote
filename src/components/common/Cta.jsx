@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Reveal from './Reveal.jsx'
 import './Cta.css'
 
@@ -9,6 +9,7 @@ const PERKS = [
 ]
 
 export default function Cta({ title = "Let's put it to work in your showroom" }) {
+  const { pathname } = useLocation()
   return (
     <section className="sec">
       <Reveal>
@@ -17,7 +18,7 @@ export default function Cta({ title = "Let's put it to work in your showroom" })
             <h2>{title}</h2>
             <p>Book a live demo with your own tiles and prices and see your first quote in minutes.</p>
             <div className="cta-row">
-              <Link to="/contact" className="btn white">Book a demo</Link>
+              <Link to={pathname === '/contact' ? '/contact#book' : '/contact'} className="btn white">Book a demo</Link>
             </div>
           </div>
           <div className="perks">

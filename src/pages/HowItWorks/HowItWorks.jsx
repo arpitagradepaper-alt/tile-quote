@@ -6,20 +6,21 @@ import Reveal from '../../components/common/Reveal.jsx'
 import Tilt from '../../components/common/Tilt.jsx'
 import Counter from '../../components/common/Counter.jsx'
 import Cta from '../../components/common/Cta.jsx'
+import Icon from '../../components/common/Icon.jsx'
 import './HowItWorks.css'
 
 const STATUS = ['Draft', 'Sent', 'Replied', 'Won']
 
 const STEPS = [
-  ['\u{1F4DD}', 'Make the Quote', 'Room sizes and tiles in, full price out.',
+  [<Icon name="quote" />, 'Make the Quote', 'Room sizes and tiles in, full price out.',
     ['Length x width for every room', 'Boxes, cutting extra, adhesive, grout and GST added', 'Live total as you build']],
-  ['\u{1F4AC}', 'Share on WhatsApp', 'PDF link opens in the customer chat.',
+  [<Icon name="chat" />, 'Share on WhatsApp', 'PDF link opens in the customer chat.',
     ['Branded PDF with your terms', 'Marked as sent automatically', 'Secure private link for each quote']],
-  ['\u{1F514}', 'Follow Up', 'Due follow-ups show with a Remind button.',
+  [<Icon name="bell" />, 'Follow Up', 'Due follow-ups show with a Remind button.',
     ['Up to five follow-up days', 'Due ones show on the dashboard', 'Remind opens WhatsApp with the message ready']],
-  ['\u260E\uFE0F', 'Close the Sale', 'Customer replied? Call them to confirm.',
+  [<Icon name="phone" />, 'Close the Sale', 'Customer replied? Call them to confirm.',
     ['Tap Customer replied', 'Customer moves to your call list', 'Tap to call and confirm the order']],
-  ['\u2705', 'Mark Won', 'Stock reduces automatically, once.',
+  [<Icon name="done" />, 'Mark Won', 'Stock reduces automatically, once.',
     ['One tap to mark won', 'Stock reduces only once', 'Counts in your sales reports']]
 ]
 
@@ -205,7 +206,7 @@ function Follow() {
                 animate={{ rotate: [0, -18, 18, -12, 12, 0] }}
                 transition={{ repeat: Infinity, duration: 1.2, repeatDelay: 2.5 + i }}
               >
-                &#128276;
+                <Icon name="bell" />
               </motion.span>
               <small>DAY <Counter to={day} dur={1.4} /></small>
               <h3>{big}</h3>
@@ -216,8 +217,8 @@ function Follow() {
       </div>
 
       <div className="finfo">
-        <Reveal><div className="card"><span className="ic">&#128222;</span><p><b>Customer replied?</b> Tap &quot;Customer replied&quot; and they move to your Customers call list.</p></div></Reveal>
-        <Reveal delay={0.1}><div className="card"><span className="ic">&#128172;</span><p>The customer simply receives a clean PDF quotation on WhatsApp. No app, no sign-up.</p></div></Reveal>
+        <Reveal><div className="card"><span className="ic"><Icon name="call" /></span><p><b>Customer replied?</b> Tap &quot;Customer replied&quot; and they move to your Customers call list.</p></div></Reveal>
+        <Reveal delay={0.1}><div className="card"><span className="ic"><Icon name="chat" /></span><p>The customer simply receives a clean PDF quotation on WhatsApp. No app, no sign-up.</p></div></Reveal>
       </div>
     </section>
   )

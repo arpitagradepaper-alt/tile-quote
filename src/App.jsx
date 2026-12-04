@@ -14,8 +14,18 @@ const WelcomePopup = lazy(() => import('./components/common/WelcomePopup.jsx'))
 const ChatBot = lazy(() => import('./components/ChatBot/ChatBot.jsx'))
 
 function ScrollTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash, key } = useLocation()
+  useEffect(() => {
+    if (!hash) { window.scrollTo(0, 0); return }
+    let tries = 0
+    const t = setInterval(() => {
+      const el = document.getElementById(hash.slice(1))
+      tries++
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); clearInterval(t) }
+      else if (tries > 20) clearInterval(t)
+    }, 100)
+    return () => clearInterval(t)
+  }, [pathname, hash, key])
   return null
 }
 

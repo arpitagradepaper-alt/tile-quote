@@ -7,6 +7,7 @@ import Tilt from '../../components/common/Tilt.jsx'
 import Counter from '../../components/common/Counter.jsx'
 import Cta from '../../components/common/Cta.jsx'
 import { Journey, Calls } from './ShowroomExtras.jsx'
+import Icon from '../../components/common/Icon.jsx'
 import './Showrooms.css'
 
 const OWNER = [
@@ -36,12 +37,12 @@ const LOW = [
 ]
 
 const TEAM = [
-  ['\u{1F465}', 'Add and manage salespersons', 'Own login for each person. Reset passwords or switch someone off in a tap.'],
-  ['\u{1F4CA}', 'Track each person', 'Quotes and orders won in the last 30 days, last login, status.'],
-  ['\u2699\uFE0F', 'Calculation rules', 'GST %, extra for cutting %, adhesive and grout rates, quote validity.'],
-  ['\u{1F4C4}', 'Your shop on every quote', 'Shop details and your own terms and conditions printed on the PDF.'],
-  ['\u{1F514}', 'Follow-up schedule', 'Choose the days your team is reminded to chase customers.'],
-  ['\u{1F441}\uFE0F', 'See everything', 'All quotes, customers and WhatsApp messages across the showroom. Create quotes for your team and delete quotes. Won quotes stay protected.']
+  [<Icon name="users" />, 'Add and manage salespersons', 'Own login for each person. Reset passwords or switch someone off in a tap.'],
+  [<Icon name="chart" />, 'Track each person', 'Quotes and orders won in the last 30 days, last login, status.'],
+  [<Icon name="settings" />, 'Calculation rules', 'GST %, extra for cutting %, adhesive and grout rates, quote validity.'],
+  [<Icon name="doc" />, 'Your shop on every quote', 'Shop details and your own terms and conditions printed on the PDF.'],
+  [<Icon name="bell" />, 'Follow-up schedule', 'Choose the days your team is reminded to chase customers.'],
+  [<Icon name="eye" />, 'See everything', 'All quotes, customers and WhatsApp messages across the showroom. Create quotes for your team and delete quotes. Won quotes stay protected.']
 ]
 
 const WHY = [
@@ -51,10 +52,10 @@ const WHY = [
 ]
 
 const SAFE = [
-  ['\u{1F4F1}', 'Phone-first design', 'Tab bar, card lists and a live total bar. Runs in the browser on Android, iPhone and computers.'],
-  ['\u{1F512}', 'Secure logins', 'Strong password storage, lockout after wrong attempts, temporary passwords that must be changed.'],
-  ['\u{1F6E1}\uFE0F', 'Your data stays yours', "Each showroom's data is private. Salespersons see only their own work."],
-  ['\u2705', 'Thoroughly tested', 'automated tests cover calculations, workflows and security.']
+  [<Icon name="mobile" />, 'Phone-first design', 'Tab bar, card lists and a live total bar. Runs in the browser on Android, iPhone and computers.'],
+  [<Icon name="lock" />, 'Secure logins', 'Strong password storage, lockout after wrong attempts, temporary passwords that must be changed.'],
+  [<Icon name="shield" />, 'Your data stays yours', "Each showroom's data is private. Salespersons see only their own work."],
+  [<Icon name="done" />, 'Thoroughly tested', 'automated tests cover calculations, workflows and security.']
 ]
 
 function Dec({ to, suffix = '', prefix = '' }) {
