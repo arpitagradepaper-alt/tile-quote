@@ -5,8 +5,7 @@ import Logo from './Logo.jsx'
 import Icon from './Icon.jsx'
 import './WelcomePopup.css'
 
-// true  = popup shows once per browser tab/session
-// false = popup shows on every page load / refresh
+
 const ONCE_PER_SESSION = true
 const KEY = 'tq-welcome'
 const DELAY = 700
@@ -200,10 +199,10 @@ export default function WelcomePopup() {
                     <i /> AI Agent &middot; Live 24/7
                   </motion.div>
                   <motion.h2 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 0.6 }}>
-                    TileQuote answers <span className="gt">every customer call</span>, 24/7 with AI
+                    Never Miss a Call. <span className="gt">Never Miss a Sale.</span>
                   </motion.h2>
                   <motion.p className="wp-lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.6 }}>
-                    Leads go to your salesman on <b>WhatsApp</b>. Quotation ready in <b>30 seconds</b>.
+                    Let AI answer your customer calls 24/7, deliver leads on <b>WhatsApp</b> and create professional quotations in <b>30 seconds</b>.
                   </motion.p>
 
                   <div className="wp-fts">
