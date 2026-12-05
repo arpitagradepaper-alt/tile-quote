@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Logo from '../common/Logo.jsx'
@@ -9,6 +9,7 @@ const LINKS = [
   ['/features', 'Features'],
   ['/how-it-works', 'How It Works'],
   ['/showrooms', 'For Showrooms'],
+  ['/pricing', 'Subscription Plan'],
   ['/contact', 'Contact']
 ]
 
