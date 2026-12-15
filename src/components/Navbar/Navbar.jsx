@@ -6,6 +6,7 @@ import './Navbar.css'
 
 const LINKS = [
   ['/', 'Home'],
+  ['/ai-demo', 'AI Agent', true],
   ['/features', 'Features'],
   ['/how-it-works', 'How It Works'],
   ['/showrooms', 'For Showrooms'],
@@ -29,12 +30,13 @@ export default function Navbar() {
       <Link to="/" className="logo"><Logo top="#ffffff" /><b>Tile<span>Quote</span></b></Link>
 
       <div className={'links' + (open ? ' open' : '')}>
-        {LINKS.map(([p, t]) => (
+        {LINKS.map(([p, t, isNew]) => (
           <NavLink key={p} to={p} end={p === '/'}>
             {({ isActive }) => (
               <>
                 {isActive && <motion.span layoutId="pill" className="pill" />}
                 {t}
+                {isNew && <em className="nbadge">24/7</em>}
               </>
             )}
           </NavLink>

@@ -11,6 +11,7 @@ const HowItWorks = lazy(() => import('./pages/HowItWorks/HowItWorks.jsx'))
 const Showrooms = lazy(() => import('./pages/Showrooms/Showrooms.jsx'))
 const Pricing = lazy(() => import('./pages/Pricing/Pricing.jsx'))
 const Contact = lazy(() => import('./pages/Contact/Contact.jsx'))
+const AiDemo = lazy(() => import('./pages/AiDemo/AiDemo.jsx'))
 const WelcomePopup = lazy(() => import('./components/common/WelcomePopup.jsx'))
 const ChatBot = lazy(() => import('./components/ChatBot/ChatBot.jsx'))
 
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/showrooms" element={<Showrooms />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/ai-demo" element={<AiDemo />} />
         </Routes>
       </Suspense>
       <Footer />

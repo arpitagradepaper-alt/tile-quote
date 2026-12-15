@@ -11,7 +11,7 @@
   .nav .nbtn{padding:10px 16px;font-size:13px}
 }
 
-@media(max-width:1080px){
+@media(max-width:1180px){
   .nav .nbtn{display:none}
   .nav .burger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.14);cursor:pointer}
   .burger span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .3s}
@@ -26,4 +26,12 @@
 
 @media(max-width:360px){
   .nav .logo b{display:none}
+}
+
+.links{flex-wrap:nowrap}
+.nbadge{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:99px;font-style:normal;font-size:9px;font-weight:800;letter-spacing:.08em;line-height:1.4;vertical-align:middle;color:#0a2b2c;background:linear-gradient(120deg,var(--y),var(--o))}
+
+@media(min-width:1181px) and (max-width:1320px){
+  .links a{padding:8px 10px;font-size:13px}
+  .nav .nbtn{padding:9px 16px;font-size:13px}
 }

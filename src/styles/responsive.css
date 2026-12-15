@@ -44,7 +44,7 @@ img,svg{max-width:100%}
   .ph h1{font-size:clamp(28px,8.5vw,40px)}
   .cta-row{width:100%}
   .cta-row .btn{flex:1 1 100%}
-  .btn{padding:13px 22px}
+  .btn{padding:10px 20px}
   .dash{padding:16px}
   .dbody{grid-template-columns:1fr}
   .dashwrap{margin-bottom:34px}

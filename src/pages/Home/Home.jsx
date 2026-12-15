@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, lazy, Suspense } from 'react'
+import { useEffect, useState, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, animate, useMotionValue, useTransform } from 'framer-motion'
 import Words from '../../components/common/Words.jsx'
@@ -12,7 +12,6 @@ const ProblemGame = lazy(() => import('./ProblemGame.jsx'))
 const MissedCall = lazy(() => import('./MissedCall.jsx'))
 const RoiCalc = lazy(() => import('./RoiCalc.jsx'))
 const CustomerQuote = lazy(() => import('./CustomerQuote.jsx'))
-import OwnerBenefit from './OwnerBenefit.jsx'
 import Icon from '../../components/common/Icon.jsx'
 import './Home.css'
 
@@ -20,6 +19,7 @@ const KPIS = [['Total Quotes', 245], ['Orders Won', 180], ['Follow-up Due', 32],
 const TILES = [['Marble White', 120], ['Rustic Grey', 90], ['Beige Stone', 70]]
 
 const FEED = [
+  ['AI answered call', 'New lead: Sharma · 450 sq ft'],
   ['Quote sent on WhatsApp', 'Sharma Residence · ₹ 48,620'],
   ['Order won', 'Verma Tiles · ₹ 1,12,400'],
   ['Missed call, call-back task', 'Due in 15 minutes'],
@@ -27,21 +27,21 @@ const FEED = [
 ]
 
 const MARQUEE = [
+  'AI Call Agent',
+  '24/7 Call Answering',
+  'Lead on WhatsApp',
   'Smart Quotes',
-  'WhatsApp Sharing',
-  'Follow-up Reminders',
-  'Call Management',
+  'Follow-ups',
   'Stock from Tally',
   'Sales Reports',
-  'Old Stock Pushed First',
   'GST Ready'
 ]
 
 const STATS = [
-  [5, ' steps', 'enquiry to won order'],
-  [1, ' tap', 'PDF quote on WhatsApp'],
-  [15, ' min', 'missed-call callback task'],
-  [106, '', 'automated tests for safety']
+  [24, '/7', 'AI call answering'],
+  [0, '', 'missed enquiries'],
+  [30, ' sec', 'to send a quote'],
+  [1, ' tap', 'PDF quote on WhatsApp']
 ]
 
 const PROBLEMS = [
@@ -52,11 +52,11 @@ const PROBLEMS = [
 ]
 
 const JOURNEY = [
-  [<Icon name="quote" />, 'Make the quote'],
-  [<Icon name="chat" />, 'Share on WhatsApp'],
-  [<Icon name="bell" />, 'Follow up'],
-  [<Icon name="phone" />, 'Close the sale'],
-  [<Icon name="done" />, 'Mark won']
+  [<Icon name="call" />, 'Customer calls'],
+  [<Icon name="zap" />, 'AI answers'],
+  [<Icon name="chat" />, 'Lead on WhatsApp'],
+  [<Icon name="doc" />, 'Quote sent'],
+  [<Icon name="done" />, 'Follow-up and won']
 ]
 
 const EXPLORE = [
@@ -102,19 +102,18 @@ function Hero({ onDemo }) {
       <div className="hero-in">
         <div>
           <Reveal>
-            <span className="chip">Built for tile showrooms</span>
+            <span className="chip">AI call agent for tile showrooms</span>
           </Reveal>
 
           <h1>
-            <Words text="Quotes in minutes." />
-            <Words text="Never forget a" delay={0.35} />
-            <Words className="yl" text="follow-up." delay={0.6} />
+            <Words text="Never miss a customer call." />
+            <Words text="AI answers" delay={0.35} />
+            <Words className="yl" text="24/7." delay={0.6} />
           </h1>
 
           <Reveal delay={0.5}>
             <p className="lead">
-              Tile Quote turns every enquiry into a professional quotation,
-              a WhatsApp follow-up and a won order, with stock and calls under control.
+              Our AI Agent answers every call, collects the enquiry, sends it to you on WhatsApp and helps you quote in minutes.
             </p>
 
             <div className="cta-row">
@@ -127,14 +126,14 @@ function Hero({ onDemo }) {
                 className="btn ghost play"
                 onClick={onDemo}
               >
-                <span className="pulse"><Icon name="play" /></span> Watch demo
+                <span className="pulse"><Icon name="play" /></span> Watch AI Agent in action
               </button>
             </div>
 
             <div className="ticks">
+              <span>&#10003; Your own number</span>
+              <span>&#10003; Speaks your customer's language</span>
               <span>&#10003; No app to install</span>
-              <span>&#10003; Works on any phone</span>
-              <span>&#10003; Customer needs no sign-up</span>
             </div>
           </Reveal>
         </div>
@@ -451,9 +450,9 @@ function Journey() {
   return (
     <section className="sec">
       <Reveal>
-        <span className="eyebrow">THE FLOW</span>
+        <span className="eyebrow">HOW IT WORKS</span>
         <h2>
-          From enquiry to order, <span className="gt">step by step</span>
+          From call to order, <span className="gt">step by step</span>
         </h2>
       </Reveal>
 
@@ -530,16 +529,15 @@ export default function Home() {
     <>
       <Hero onDemo={() => setDemo(true)} />
 
-      <OwnerBenefit />
+      <Suspense fallback={<div style={{ minHeight: 400 }} />}><MissedCall /></Suspense>
 
       <Stats />
+
+      <Journey />
 
       <Suspense fallback={<div style={{ minHeight: 400 }} />}><ProblemGame /></Suspense>
 
       <Suspense fallback={<div style={{ minHeight: 400 }} />}><CustomerQuote /></Suspense>
-
-      {/* Missed Call section replaces Room Visualizer */}
-      <Suspense fallback={<div style={{ minHeight: 400 }} />}><MissedCall /></Suspense>
 
       <Calc />
 

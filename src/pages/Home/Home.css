@@ -98,3 +98,11 @@
   .qc{padding:18px}
   .qc-total b{font-size:21px}
 }
+
+/* journey-mobile-fix */
+@media(max-width:700px){
+  .jr-s{grid-template-rows:auto auto;row-gap:2px}
+  .jr-s span{grid-row:1 / span 2;grid-column:1}
+  .jr-s small{grid-column:2;align-self:end}
+  .jr-s b{grid-column:2;align-self:start}
+}

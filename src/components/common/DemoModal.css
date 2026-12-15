@@ -80,3 +80,17 @@
   .dm-win{min-height:400px}
   .dm-sc{padding:16px}
 }
+
+.dm-call{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;color:#fff;background:linear-gradient(120deg,var(--deep),var(--teal))}
+.dm-call-av{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);font:700 16px Sora,sans-serif}
+.dm-call-tx{flex:1;min-width:0}
+.dm-call-tx b{display:block;font-size:16px}
+.dm-call-tx small{opacity:.8;font-size:13px}
+.dm-call-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);font-size:20px}
+.dm-call-st{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--deep)}
+.dm-wave{display:flex;align-items:center;justify-content:center;gap:4px;height:30px}
+.dm-wave i{width:4px;height:8px;border-radius:3px;background:var(--teal)}
+.dm-tall{min-height:200px}
+.dm-who{display:block;margin-bottom:2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--teal)}
+
+.dm-scroll{max-height:250px;overflow-y:auto;scroll-behavior:smooth;padding-right:4px}

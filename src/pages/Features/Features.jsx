@@ -9,10 +9,10 @@ import Icon from '../../components/common/Icon.jsx'
 import './Features.css'
 
 const KEY = [
+  [<Icon name="call" />, 'AI Call Agent', 'Answers every call 24/7 on your own number, collects the enquiry and sends the lead to you on WhatsApp. Can transfer to a salesperson, and a missed call becomes a call-back task due in 15 minutes.'],
   [<Icon name="doc" />, 'Smart Quotation Engine', 'Room-wise quotes with boxes, extra for cutting, adhesive, grout and GST worked out automatically.'],
   [<Icon name="chat" />, 'WhatsApp Integration', "Share a professional PDF quotation in the customer's chat in one tap. No app, no sign-up."],
   [<Icon name="bell" />, 'Follow-up Reminders', 'Set up to five follow-up days. Due ones show on the dashboard with a ready Remind button.'],
-  [<Icon name="call" />, 'Call Management', 'The call rings your team. Missed calls become call-back tasks due in 15 minutes. Needs a phone number and a one-time setup.'],
   [<Icon name="box" />, 'Stock Management', 'Low-stock alerts, Tally stock upload, and cheaper old-stock suggested while quoting.'],
   [<Icon name="trendup" />, 'Sales Analytics', 'Orders won, conversion, top tiles and team performance, by month.']
 ]
@@ -41,10 +41,10 @@ const SAFE = [
 ]
 
 const CALL_STEPS = [
-  ['1. Call rings the team', "One after another (customer's own salesperson first) or everyone at once."],
-  ['2. Press 1 to take it', "So a phone's voicemail never counts as answered."],
-  ['3. Nobody free, or closed?', 'Caller hears a greeting or leaves a voice message.'],
-  ['4. Call-back task created', 'Due in 15 minutes, with a red count until someone calls.']
+  ['1. Customer calls', 'On your own number, at any time of day or night.'],
+  ['2. AI Agent answers', 'Greets the caller, asks what they need and collects the details.'],
+  ['3. Lead sent on WhatsApp', 'Name, need and area reach the owner right after the call.'],
+  ['4. Team follows up', 'Transfer to a salesperson, or a call-back task due in 15 minutes.']
 ]
 
 const CALL_REPORT = [
@@ -146,8 +146,8 @@ function Calls() {
   return (
     <div className="alt">
       <section className="sec">
-        <Title eyebrow="NEVER MISS A CALL">
-          Never lose a customer to <span className="gt">a missed call</span>
+        <Title eyebrow="AI CALL AGENT">
+          Your AI Agent <span className="gt">answers every call</span>
         </Title>
         <div className="callgrid">
           <Reveal>
@@ -167,7 +167,7 @@ function Calls() {
             <div className="dark">
               <h3>Owner&apos;s call report</h3>
               <ul>{CALL_REPORT.map(s => <li key={s}><i>&#10003;</i>{s}</li>)}</ul>
-              <p className="dnote">Greeting by text or your own recording, in Hindi or any language.</p>
+              <p className="dnote">Greeting by text or your own recording, in the language your customers speak.</p>
             </div>
           </Reveal>
         </div>

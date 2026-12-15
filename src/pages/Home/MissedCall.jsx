@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Counter from '../../components/common/Counter.jsx'
+import AiTranscript from './AiTranscript.jsx'
 import './MissedCall.css'
 
 const STEPS = [
@@ -65,9 +66,8 @@ const PERF = [
 ]
 
 const GREETINGS = [
-  ['Hindi', 'Namaste! Sharma Tiles mein aapka swagat hai. Hamari team se baat karne ke liye 1 dabayein.', '\u0928\u092E\u0938\u094D\u0924\u0947! \u0936\u0930\u094D\u092E\u093E \u091F\u093E\u0907\u0932\u094D\u0938 \u092E\u0947\u0902 \u0906\u092A\u0915\u093E \u0938\u094D\u0935\u093E\u0917\u0924 \u0939\u0948\u0964 \u0939\u092E\u093E\u0930\u0940 \u091F\u0940\u092E \u0938\u0947 \u092C\u093E\u0924 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u090F\u0915 \u0926\u092C\u093E\u090F\u0901\u0964', 'hi-IN'],
-  ['English', 'Welcome to Sharma Tiles. Press 1 to speak to our team.', 'Welcome to Sharma Tiles. Press 1 to speak to our team.', 'en-IN'],
-  ['Gujarati', 'Namaste! Sharma Tiles ma aapnu swagat chhe. Amari team sathe vaat karva 1 dabavo.', '\u0AA8\u0AAE\u0AB8\u0ACD\u0AA4\u0AC7! \u0AB6\u0AB0\u0ACD\u0AAE\u0ABE \u0A9F\u0ABE\u0A87\u0AB2\u0ACD\u0AB8\u0AAE\u0ABE\u0A82 \u0A86\u0AAA\u0AA8\u0AC1\u0A82 \u0AB8\u0ACD\u0AB5\u0ABE\u0A97\u0AA4 \u0A9B\u0AC7. \u0A85\u0AAE\u0ABE\u0AB0\u0AC0 \u0A9F\u0AC0\u0AAE \u0AB8\u0ABE\u0AA5\u0AC7 \u0AB5\u0ABE\u0AA4 \u0A95\u0AB0\u0AB5\u0ABE \u0AAE\u0ABE\u0A9F\u0AC7 \u0A8F\u0A95 \u0AA6\u0AAC\u0ABE\u0AB5\u0ACB.', 'gu-IN']
+  ['Hindi', 'Namaste! Sharma Tiles mein aapka swagat hai. Hamari team se baat karne ke liye 1 dabayein.', '/audio/greeting-hi.mp3'],
+  ['English', 'Welcome to Sharma Tiles. Press 1 to speak to our team.', '/audio/greeting-en.mp3']
 ]
 
 const BENEFITS = [
@@ -154,8 +154,15 @@ function SpeakerIcon() {
   )
 }
 
+let greetAudio = null
+
 function stopGreeting() {
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
+  if (greetAudio) {
+    greetAudio.onpause = null
+    greetAudio.onended = null
+    greetAudio.pause()
+    greetAudio = null
+  }
 }
 
 export default function MissedCall() {
@@ -170,38 +177,22 @@ export default function MissedCall() {
   const [speaking, setSpeaking] = useState(false)
   const [voiceNote, setVoiceNote] = useState('')
 
-  useEffect(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.getVoices()
-    return () => stopGreeting()
-  }, [])
+  useEffect(() => () => stopGreeting(), [])
 
   const playGreeting = i => {
-    const [name, , spoken, code] = GREETINGS[i]
     stopGreeting()
     setSpeaking(false)
     setVoiceNote('')
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      setVoiceNote('This browser cannot play sound. Please try Chrome or Edge.')
-      return
+    const a = new Audio(GREETINGS[i][2])
+    greetAudio = a
+    a.onplay = () => setSpeaking(true)
+    a.onpause = () => setSpeaking(false)
+    a.onended = () => setSpeaking(false)
+    a.onerror = () => {
+      setSpeaking(false)
+      setVoiceNote('Audio could not be loaded.')
     }
-    const synth = window.speechSynthesis
-    const voices = synth.getVoices()
-    const base = code.split('-')[0]
-    const voice =
-      voices.find(v => v.lang.replace('_', '-').toLowerCase() === code.toLowerCase()) ||
-      voices.find(v => v.lang.toLowerCase().startsWith(base))
-    if (voices.length && !voice) {
-      setVoiceNote('No ' + name + ' voice is installed on this device. Try Chrome on Android or Edge on Windows.')
-      return
-    }
-    const u = new SpeechSynthesisUtterance(spoken)
-    u.lang = code
-    if (voice) u.voice = voice
-    u.rate = 0.92
-    u.onstart = () => setSpeaking(true)
-    u.onend = () => setSpeaking(false)
-    u.onerror = () => setSpeaking(false)
-    setTimeout(() => synth.speak(u), 60)
+    a.play().catch(() => setSpeaking(false))
   }
 
   const path = SCENARIOS.find(s => s.id === sc).path
@@ -378,20 +369,20 @@ export default function MissedCall() {
         >
           <span className="mc-eye">
             <i />
-            CALL MANAGEMENT
+            MEET YOUR AI AGENT
           </span>
 
           <h2>
-            Never lose a customer <br />
-            to a <span className="gt">missed call.</span>
+            Meet your AI Agent. <br />
+            It <span className="gt">never misses a call.</span>
           </h2>
 
           <p>
-            A call that rings out is a customer who calls the next showroom.
-            Tile Quote rings your team, makes sure a real person answers, and
-            turns every missed call into a call-back task. Needs a phone number and a one-time setup.
+            Your AI Agent answers every call on your own number, collects what the customer needs and sends the lead to you on WhatsApp, so you can quote in minutes. Needs a phone number and a one-time setup.
           </p>
         </motion.div>
+
+        <AiTranscript />
 
         <div className="mc-ctrl">
           <div className={'mc-seg' + (sc === 'closed' ? ' dim' : '')}>
