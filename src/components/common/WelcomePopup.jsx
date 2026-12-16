@@ -133,7 +133,7 @@ function SceneCall() {
         &#10003;&#10003; Lead sent to Amit (salesman) on WhatsApp
       </motion.div>
 
-      {/* Complete customer lead card */}
+    
       <motion.div
         {...pop(4.5)}
         style={{

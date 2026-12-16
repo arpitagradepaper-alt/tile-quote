@@ -5,6 +5,8 @@ import Footer from './components/Footer/Footer.jsx'
 import Effects from './components/Effects/Effects.jsx'
 import Intro from './components/common/Intro.jsx'
 import Home from './pages/Home/Home.jsx'
+import WhatsAppButton from './components/WhatsApp/WhatsAppButton.jsx'
+import './components/WhatsApp/WhatsAppButton.css'
 
 const Features = lazy(() => import('./pages/Features/Features.jsx'))
 const HowItWorks = lazy(() => import('./pages/HowItWorks/HowItWorks.jsx'))
@@ -59,6 +61,7 @@ export default function App() {
       {ready && (
         <Suspense fallback={null}>
           <WelcomePopup />
+          <WhatsAppButton />
           <ChatBot />
         </Suspense>
       )}

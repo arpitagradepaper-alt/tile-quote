@@ -41,3 +41,7 @@
 .pg-hint{font-size:14px;color:#c4d6d2}
 .pg-reset{padding:12px 22px;border:1.5px solid rgba(255,255,255,.4);border-radius:99px;background:none;color:#fff;font:inherit;cursor:pointer;transition:color .5s,border-color .5s}
 .pg.ok .pg-reset{border-color:var(--deep);color:var(--deep)}
+
+/* pg-reset-match */
+.pg-reset{display:inline-flex;align-items:center;justify-content:center;padding:8.5px 20.5px;font-size:14px;font-weight:600;line-height:inherit}
+@media(max-width:600px){.pg-reset{padding:8.5px 18.5px}}

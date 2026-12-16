@@ -2,7 +2,7 @@
 .cb *{box-sizing:border-box}
 
 /* launcher */
-.cb-fab{position:relative;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--teal),var(--o));box-shadow:0 14px 34px rgba(217,98,43,.45);display:grid;place-items:center}
+.cb-fab{position:relative;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--teal),var(--o));box-shadow:0 14px 34px rgba(217,98,43,.45);display:grid;place-items:center}
 .cb-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--o);animation:cbring 2.2s ease-out infinite;pointer-events:none}
 @keyframes cbring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
 .cb-tease{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 34px rgba(15,61,62,.2);max-width:260px;overflow:hidden}
@@ -63,7 +63,7 @@
 /* phones: compact chat above the button (not full screen) */
 @media(max-width:600px){
   .cb{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));gap:10px}
-  .cb-fab{width:56px;height:56px}
+  .cb-fab{width:46px;height:46px}
   .cb-tease{max-width:calc(100vw - 96px)}
   .cb-win{width:calc(100vw - 32px);max-width:none;height:min(520px,calc(100vh - 130px));height:min(520px,calc(100dvh - 130px));max-height:none;border-radius:20px}
   .cb-head{padding:12px 12px 12px 14px}

@@ -120,8 +120,13 @@ export default function ChatBot() {
 
   // Small "Need help?" bubble after a few seconds
   useEffect(() => {
-    const t = setTimeout(() => setTeaser(s => (s === 'wait' ? 'show' : s)), 4000)
-    return () => clearTimeout(t)
+    const timers = []
+    const show = () => setTeaser(s => (s === 'gone' ? s : 'show'))
+    const hide = () => setTeaser(s => (s === 'show' ? 'hide' : s))
+    const cycle = () => { show(); timers.push(setTimeout(hide, 12000)) }
+    timers.push(setTimeout(cycle, 5000))
+    const iv = setInterval(cycle, 45000)
+    return () => { timers.forEach(clearTimeout); clearInterval(iv) }
   }, [])
 
   useEffect(() => () => clearTimeout(timer.current), [])
